@@ -1,48 +1,60 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# ==========================================
+# Fruitshop - Next.js
+# ==========================================
 
-# testing
-/coverage
+/fruitshop/node_modules/
+/fruitshop/.next/
+/fruitshop/out/
+/fruitshop/build/
+/fruitshop/coverage/
+/fruitshop/uploads/
 
-# next.js
-/.next/
-/out/
+/fruitshop/.env
+/fruitshop/.env.*
+!/fruitshop/.env.example
 
-# production
-/build
+/fruitshop/.vercel/
+/fruitshop/.turbo/
+/fruitshop/.cache/
+/fruitshop/.swc/
 
-# misc
+/fruitshop/.pnp
+/fruitshop/.pnp.*
+/fruitshop/.yarn/*
+!/fruitshop/.yarn/patches
+!/fruitshop/.yarn/plugins
+!/fruitshop/.yarn/releases
+!/fruitshop/.yarn/versions
+
+/fruitshop/next-env.d.ts
+/fruitshop/*.tsbuildinfo
+/fruitshop/.eslintcache
+
+# Logs
+/fruitshop/npm-debug.log*
+/fruitshop/yarn-debug.log*
+/fruitshop/yarn-error.log*
+/fruitshop/.pnpm-debug.log*
+
+# ==========================================
+# General
+# ==========================================
+
 .DS_Store
+Thumbs.db
 *.pem
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# ==========================================
+# Documentation - HTML + Tailwind
+# ==========================================
 
-# local env files
-.env*.local
-.env
+# Ignore only if docs uses Node.js locally:
+# /docs/node_modules/
 
-# vercel
-.vercel
+# ==========================================
+# Editor
+# ==========================================
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# cache
-.cache
-.eslintcache
-.turbo
-.swc
+.vscode/
+.idea/

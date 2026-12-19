@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@font-face {
+  font-family: "IRANSansXV";
+  src:
+    url("/fonts/IRANSansXV.woff2") format("woff2"),
+    url("/fonts/IRANSansXV.woff") format("woff");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans:
+    "IRANSansXV", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+}
+
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ───── ویرایشگر CKEditor ───── */
+.ck-editor__editable_inline {
+  min-height: 320px;
+}
+
+/* Tailwind تیترها و لیست‌ها را ریست می‌کند؛ برای محتوای ویرایشگر برمی‌گردانیم */
+.ck-content {
+  line-height: 1.9;
+}
+.ck-content h2 { font-size: 1.5em; font-weight: 700; margin: 1em 0 0.5em; }
+.ck-content h3 { font-size: 1.25em; font-weight: 700; margin: 1em 0 0.5em; }
+.ck-content h4 { font-size: 1.1em; font-weight: 700; margin: 1em 0 0.5em; }
+.ck-content ul { list-style: disc; padding-inline-start: 1.5rem; margin: 0.75em 0; }
+.ck-content ol { list-style: decimal; padding-inline-start: 1.5rem; margin: 0.75em 0; }
+.ck-content blockquote {
+  border-inline-start: 4px solid #d1d5db;
+  padding-inline-start: 1rem;
+  margin: 1em 0;
+}
+.ck-content a { color: #2563eb; text-decoration: underline; }
+
+/* تم شب برای ویرایشگر (تقریبی؛ رنگ‌ها را به سلیقه تنظیم کنید).
+   روی :root تعریف می‌شود چون پنل‌های بازشو (لینک، منوها) خارج از قاب پنل رندر می‌شوند */
+:root:has(.dark) {
+  --ck-color-base-foreground: #1f2937;
+  --ck-color-base-background: #111827;
+  --ck-color-base-border: #374151;
+  --ck-color-base-text: #e5e7eb;
+  --ck-color-text: #e5e7eb;
+  --ck-color-toolbar-background: #1f2937;
+  --ck-color-toolbar-border: #374151;
+  --ck-color-panel-background: #1f2937;
+  --ck-color-panel-border: #374151;
+  --ck-color-dropdown-panel-background: #1f2937;
+  --ck-color-dropdown-panel-border: #374151;
+  --ck-color-list-background: #1f2937;
+  --ck-color-list-button-hover-background: #374151;
+  --ck-color-input-background: #111827;
+  --ck-color-input-border: #4b5563;
+  --ck-color-input-text: #e5e7eb;
+  --ck-color-button-default-hover-background: #374151;
+  --ck-color-button-default-active-background: #4b5563;
+  --ck-color-button-on-background: #374151;
+  --ck-color-button-on-hover-background: #4b5563;
+  --ck-color-button-on-color: #86efac;
+  /* --ck-editor-editable-background:white; */
+  --ck-color-surface-canvas: white;
+}
+.dark .ck-content blockquote { border-color: #4b5563; }
+.dark .ck-content a { color: #93c5fd; }
