@@ -21,12 +21,13 @@ export const users = pgTable("User", {
 });
 
 export const pageStatusEnum = pgEnum("page_status", ["draft", "published"]);
-
+export const pageModeEnum = pgEnum("page_layout_mode", ["standard", "custom"]);
 export const pages = pgTable("pages", {
   id: serial("id").primaryKey(),
   slug: text("slug").notNull().unique(),
   status: pageStatusEnum("status").notNull().default("draft"),
   sourceLang: text("source_lang").notNull(),
+  layoutMode: pageModeEnum("layout_mode").notNull().default("standard"),
   imageDesktop: text("image_desktop"),
   imageMobile: text("image_mobile"),
   publishedAt: timestamp("published_at"),

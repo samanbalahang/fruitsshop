@@ -89,3 +89,13 @@ body {
 }
 .dark .ck-content blockquote { border-color: #4b5563; }
 .dark .ck-content a { color: #93c5fd; }
+/* ───── هشدارهای شبیه SweetAlert ───── */
+@keyframes swal-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.swal-pop { animation: swal-pop 0.3s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .swal-pop { animation: none; }
+}

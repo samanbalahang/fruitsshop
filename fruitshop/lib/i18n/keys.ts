@@ -1,6 +1,9 @@
+import { groupTexts, widgetTexts } from "@/lib/builder/catalog";
+import { builderUiTexts } from "@/lib/builder/texts";
+
 export const SOURCE_LANG = "fa";
 
-export const defaultTexts = {
+export const baseTexts = {
   "app.brand": "فروشگاه میوه",
 
   "common.save": "ذخیره",
@@ -76,7 +79,7 @@ export const defaultTexts = {
   "lang.err.code": "کد زبان نامعتبر است (فقط حروف کوچک انگلیسی، مثل en)",
   "lang.err.name": "نام زبان را وارد کنید",
   "lang.err.exists": "این زبان قبلاً اضافه شده است",
-    "page.new.title": "ایجاد صفحه",
+  "page.new.title": "ایجاد صفحه",
   "page.slug": "آدرس یکتا (Slug)",
   "page.slugHint": "برای همه زبان‌ها یکسان است. فقط حروف، عدد و خط تیره.",
   "page.urlPreview": "آدرس صفحه",
@@ -124,6 +127,39 @@ export const defaultTexts = {
   "page.err.generic": "ذخیره ناموفق بود، دوباره تلاش کنید",
   "page.customDesign": "طراحی اختصاصی این صفحه",
   "page.err.contentTooLong": "محتوا بیش از حد طولانی است",
+  "page.mode.label": "نوع محتوای صفحه",
+  "page.mode.standard": "محتوای عادی",
+  "page.mode.custom": "طراحی اختصاصی",
+  "page.custom.title": "بدنه این صفحه با طراحی اختصاصی ساخته می‌شود",
+  "page.custom.info":
+    "بدنه این صفحه فقط با طراحی اختصاصی ساخته می‌شود و درج محتوای عادی ممکن نیست. عنوان، توضیح کوتاه، تصاویر، دسته‌بندی و تگ همچنان کار می‌کنند.",
+  "page.custom.saveHint":
+    "با کلیک روی دکمه، صفحه ابتدا به‌صورت پیش‌نویس ذخیره و سپس طراح باز می‌شود.",
+  "page.custom.saving": "در حال ذخیره پیش‌نویس...",
+  "page.custom.blockedTitle": "ابتدا محتوای عادی را حذف کنید",
+  "page.custom.blockedText":
+    "صفحه‌ای که طراحی اختصاصی دارد نمی‌تواند همزمان محتوای عادی داشته باشد. متن‌های ویرایشگر را پاک کنید و دوباره دکمه طراحی اختصاصی را بزنید. زبان‌هایی که محتوا دارند:",
+  "page.custom.blockedOk": "متوجه شدم",
+  "page.custom.errorTitle": "ذخیره پیش‌نویس انجام نشد",
+  "page.err.customHasContent":
+    "صفحه با طراحی اختصاصی نمی‌تواند محتوای عادی داشته باشد",
+  "page.custom.draftOnly":
+    "صفحه‌ای با طراحی اختصاصی تا ذخیره شدن طراحی فقط به‌صورت پیش‌نویس ذخیره می‌شود.",
+  "page.custom.confirmTitle": "از محتوای عادی صرف‌نظر می‌کنید؟",
+  "page.custom.confirmText":
+    "اگر صفحه را با طراحی اختصاصی ذخیره کنید، متن‌هایی که در ویرایشگر نوشته‌اید ذخیره نمی‌شوند.",
+  "page.custom.confirmCancel": "انصراف",
+  "page.custom.confirmOk": "ادامه با طراحی اختصاصی",
+  "page.custom.locked":
+    "این صفحه طراحی اختصاصی ذخیره‌شده دارد. برای برگشت به محتوای عادی ابتدا باید طراحی حذف شود."
 } as const;
+
+// متن‌های بخش طراحی اختصاصی (المان‌ها و گروه‌ها خودکار از روی کاتالوگ ساخته می‌شوند)
+export const defaultTexts = {
+  ...baseTexts,
+  ...builderUiTexts,
+  ...groupTexts,
+  ...widgetTexts,
+};
 
 export type TextKey = keyof typeof defaultTexts;
